@@ -1,0 +1,15 @@
+<resources>
+    <!-- This is the light palette. The dark palette is in values-night/colors.xml. -->
+    <color name="brand">#1A66D6</color>
+    <color name="on_brand">#FFFFFF</color>
+    <color name="surface">#FBFCFD</color>
+    <color name="surface_variant">#F1F4F8</color>
+    <color name="on_surface">#101419</color>
+    <color name="on_surface_variant">#5A6673</color>
+    <color name="outline">#DCE2E9</color>
+    <color name="good">#1F8A4C</color>
+    <color name="chip_bg">#E7EEFA</color>
+    <color name="chip_text">#1A4FA3</color>
+    <color name="danger">#C0392B</color>
+    <color name="icon_background">#020202</color>
+</resources>

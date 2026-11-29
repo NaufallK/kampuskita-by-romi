@@ -1,0 +1,15 @@
+<resources>
+    <!-- This is the dark palette. It has low-contrast surfaces, a softened brand color, and no pure white text. -->
+    <color name="brand">#6FA8FF</color>
+    <color name="on_brand">#06122A</color>
+    <color name="surface">#0F1216</color>
+    <color name="surface_variant">#171C22</color>
+    <color name="on_surface">#E6EBF1</color>
+    <color name="on_surface_variant">#9AA6B4</color>
+    <color name="outline">#262E38</color>
+    <color name="good">#5FD08A</color>
+    <color name="chip_bg">#1C2837</color>
+    <color name="chip_text">#A8C6FF</color>
+    <color name="danger">#FF867C</color>
+    <color name="icon_background">#020202</color>
+</resources>

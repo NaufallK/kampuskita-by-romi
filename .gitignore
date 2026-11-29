@@ -1,0 +1,33 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+/.kotlin
+
+# These IDE files are local to the machine. They contain the device selection, SDK name, and
+# generated run configurations.
+/.idea/misc.xml
+/.idea/deploymentTargetSelector.xml
+/.idea/runConfigurations.xml
+/.idea/AndroidProjectSystem.xml
+
+# These are signing and build artifacts. Do not commit them.
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+*.hprof
+/out
+*.log

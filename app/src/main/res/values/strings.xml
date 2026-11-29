@@ -1,0 +1,54 @@
+<resources>
+    <string name="app_name">KampuZzz</string>
+
+    <string name="tab_home">Beranda</string>
+    <string name="tab_jadwal">Jadwal</string>
+    <string name="tab_presensi">Presensi</string>
+    <string name="logout">Keluar</string>
+    <string name="credits">info super keren ygy</string>
+    <string name="logout_confirm_title">Keluar dari akun?</string>
+    <string name="credits_body">- kamu bisa double tap tombol presensi buat buka menu scan btw.\n- presensi kelas bisa di tap buat detailnya.\n- page jadwal bisa di swipe.\n\nMain developer: ellis\nMy cute and beloved girlfriend: jane\nMy awesome chinese millionaire friend: wind\nCool tool used: jadx by skylot</string>
+    <string name="login_email">Email Cybercampus</string>
+    <string name="login_password">Password</string>
+    <string name="login_remember">Ingat saya</string>
+    <string name="login_button">Masuk</string>
+
+    <string name="label_ipk">IPK</string>
+    <string name="label_skp">SKP</string>
+    <string name="label_sks_lulus">SKS Lulus</string>
+    <string name="label_sks_aktif">SKS Tempuh</string>
+    <string name="label_status">Status</string>
+    <string name="home_lihat_khs">Lihat KHS</string>
+    <string name="home_lihat_skp">Riwayat SKP</string>
+
+    <string name="title_khs">Kartu Hasil Studi</string>
+    <string name="title_skp">Riwayat SKP</string>
+    <string name="khs_summary">%1$d SKS · %2$d MK · IPS %3$s</string>
+    <string name="skp_total">Total SKP: %1$d</string>
+    <string name="skp_count">%1$d kegiatan tercatat</string>
+
+    <string name="empty_jadwal">Belum ada jadwal untuk semester ini.</string>
+    <string name="empty_presensi">Belum ada data presensi.</string>
+    <string name="empty_presensi_detail">Belum ada pertemuan tercatat.</string>
+    <string name="label_kehadiran">Kehadiran</string>
+    <string name="label_hadir">Hadir</string>
+    <string name="label_alpha">Tidak hadir</string>
+    <string name="empty_khs">Belum ada nilai pada semester ini.</string>
+    <string name="empty_skp">Belum ada kegiatan SKP.</string>
+
+    <string name="qr_perpustakaan">QR Perpus</string>
+    <string name="title_qr">QR Perpus</string>
+    <string name="scan_fab">Scan QR presensi</string>
+    <string name="scan_info">Arahkan kamera ke QR presensi. Presensi terkirim otomatis begitu QR terbaca. Cubit layar untuk zoom, tekan tombol kamera untuk ganti kamera.</string>
+    <string name="scan_camera_switch">Ganti kamera</string>
+    <string name="scan_info_label">Info</string>
+    <string name="scan_sending">Mengirim presensi...</string>
+    <string name="scan_ok">Presensi berhasil</string>
+    <string name="scan_failed">Presensi gagal</string>
+    <string name="scan_done">Selesai</string>
+    <string name="scan_retry">Scan ulang</string>
+    <string name="scan_invalid_title">QR bukan presensi</string>
+    <string name="scan_invalid_body">Teks QR tidak sesuai format presensi (XXXX::YYYY).\n\nKonten: %1$s</string>
+    <string name="torch">Lampu</string>
+    <string name="scan_camera">Pilih kamera</string>
+</resources>
