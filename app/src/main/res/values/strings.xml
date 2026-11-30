@@ -25,6 +25,8 @@
     <string name="home_jadwal_uts">Jadwal UTS</string>
     <string name="home_jadwal_uas">Jadwal UAS</string>
     <string name="home_jadwal_ta">Jadwal TA</string>
+    <string name="home_angkatan">Angkatan %1$s</string>
+    <string name="home_mk_count">%1$d mata kuliah</string>
 
     <string name="title_jadwal_uts">Jadwal UTS</string>
     <string name="title_jadwal_uas">Jadwal UAS</string>
@@ -47,11 +49,13 @@
 
     <string name="empty_kelas_day">Belum ada kelas.</string>
     <string name="empty_presensi">Belum ada data presensi.</string>
+    <string name="presensi_pertemuan">%1$d/%2$d Pertemuan</string>
     <string name="empty_presensi_detail">Belum ada pertemuan tercatat.</string>
     <string name="label_kehadiran">Kehadiran</string>
     <string name="label_hadir">Hadir</string>
     <string name="label_alpha">Tidak hadir</string>
     <string name="empty_khs">Belum ada nilai pada semester ini.</string>
+    <string name="empty_semester">Belum ada semester</string>
     <string name="empty_skp">Belum ada kegiatan SKP.</string>
 
     <string name="qr_perpustakaan">QR Perpus</string>

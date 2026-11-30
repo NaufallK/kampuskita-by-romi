@@ -145,9 +145,9 @@ object UjianApi {
                 val doc = Jsoup.parse(body)
                 val ta = parseTaTable(doc.selectFirst("table#ta"))
                 ExamSchedule(
-                    uts = parseExamTable(doc.selectFirst("table#uts")),
-                    uas = parseExamTable(doc.selectFirst("table#uas")),
-                    ta = ta,
+                    uts = parseExamTable(doc.selectFirst("table#uts")).sortedByDateTime(),
+                    uas = parseExamTable(doc.selectFirst("table#uas")).sortedByDateTime(),
+                    ta = ta.sortedByDateTime(),
                 )
             }
         }
@@ -184,6 +184,9 @@ object UjianApi {
             return response.body?.bytes() ?: throw UjianException("Captcha kosong")
         }
     }
+
+    private fun List<ExamEntry>.sortedByDateTime(): List<ExamEntry> =
+        sortedWith(compareBy<ExamEntry>({ Dates.sortKey(it.rawDate) }, { it.time }))
 
     private fun parseExamTable(table: Element?): List<ExamEntry> {
         if (table == null) return emptyList()

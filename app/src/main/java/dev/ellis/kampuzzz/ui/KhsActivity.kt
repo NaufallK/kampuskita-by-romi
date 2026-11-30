@@ -62,7 +62,7 @@ class KhsActivity : AppCompatActivity() {
                     binding.actSemester.setText(labels[0], false)
                     load(first)
                 } ?: run {
-                    binding.tvHeader.text = "Belum ada semester"
+                    binding.tvHeader.text = getString(R.string.empty_semester)
                     binding.progress.visibility = View.GONE
                 }
             } catch (_: AuthExpired) {

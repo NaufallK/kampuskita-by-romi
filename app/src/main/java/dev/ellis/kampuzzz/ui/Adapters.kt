@@ -106,7 +106,8 @@ class PresensiAdapter : RecyclerView.Adapter<PresensiAdapter.Holder>() {
             binding.root.setOnClickListener { onClick?.invoke(item) }
             binding.tvName.text = item.name
             binding.tvCode.text = item.code
-            binding.tvHadir.text = "${item.present}/${item.total} Pertemuan"
+            binding.tvHadir.text =
+                binding.root.context.getString(R.string.presensi_pertemuan, item.present, item.total)
             binding.tvPercent.text = "${Math.round(item.ratio * 100)}%"
             binding.progress.setProgressCompat((item.ratio * 100).toInt(), true)
         }
@@ -145,7 +146,12 @@ class KhsAdapter : RecyclerView.Adapter<KhsAdapter.Holder>() {
                 listOf(item.className, "${item.sks} SKS")
                     .filter { it.isNotBlank() }
                     .joinToString(" · ")
-            binding.tvLetter.text = if (item.letter.isBlank() || item.letter == "-") "—" else item.letter
+            binding.tvLetter.text =
+                if (item.letter.isBlank() || item.letter == "-") {
+                    binding.root.context.getString(R.string.dash)
+                } else {
+                    item.letter
+                }
             binding.tvScore.text = if (item.weight > 0) item.weight.toString().removeSuffix(".0") else ""
         }
     }

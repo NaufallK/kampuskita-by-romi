@@ -86,6 +86,16 @@ object Dates {
         return fullWeekdays.getOrElse(index) { "" }
     }
 
+    fun sortKey(raw: String): Long {
+        val (year, month, day) = parse(raw.trim()) ?: return Long.MAX_VALUE
+        val calendar =
+            java.util.Calendar.getInstance().apply {
+                clear()
+                set(year, month - 1, day)
+            }
+        return calendar.timeInMillis
+    }
+
     private fun fullYear(raw: String): Int {
         val value = raw.toInt()
         return if (value < 100) 2000 + value else value

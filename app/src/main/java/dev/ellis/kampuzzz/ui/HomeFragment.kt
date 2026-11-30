@@ -63,22 +63,22 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             listOf(
                 profile.optString("FAKULTAS"),
                 profile.optString("NM_JENJANG"),
-                profile.optString("THN_ANGKATAN_MHS").let { if (it.isBlank()) "" else "Angkatan $it" },
+                profile.optString("THN_ANGKATAN_MHS").let { if (it.isBlank()) "" else getString(R.string.home_angkatan, it) },
             ).filter { it.isNotBlank() }.joinToString(" · ")
 
-        optional { io { Api.ipk(token) } }?.let { binding.tvIpk.text = it.ifBlank { "—" } }
+        optional { io { Api.ipk(token) } }?.let { binding.tvIpk.text = it.ifBlank { getString(R.string.dash) } }
         optional { io { Api.skorSkp(token) } }?.let { binding.tvSkp.text = it.toString() }
 
         optional { io { Api.sksLulus(token) } }?.let { (sks, mk) ->
             binding.tvSksLulus.text = sks.toString()
-            binding.tvSksLulusSub.text = "$mk mata kuliah"
+            binding.tvSksLulusSub.text = getString(R.string.home_mk_count, mk)
         }
         optional { io { Api.sksAktif(token) } }?.let { (sks, mk) ->
             binding.tvSksAktif.text = sks.toString()
-            binding.tvSksAktifSub.text = "$mk mata kuliah"
+            binding.tvSksAktifSub.text = getString(R.string.home_mk_count, mk)
         }
         optional { io { Api.statusMhs(token) } }?.let { status ->
-            binding.tvStatus.text = status.optString("NM_STATUS_PENGGUNA").ifBlank { "—" }
+            binding.tvStatus.text = status.optString("NM_STATUS_PENGGUNA").ifBlank { getString(R.string.dash) }
         }
     }
 
