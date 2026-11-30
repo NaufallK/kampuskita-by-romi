@@ -55,7 +55,7 @@
     <string name="label_hadir">Hadir</string>
     <string name="label_alpha">Tidak hadir</string>
     <string name="empty_khs">Belum ada nilai pada semester ini.</string>
-    <string name="empty_semester">Belum ada semester</string>
+    <string name="empty_semester">Belum ada semester.</string>
     <string name="empty_skp">Belum ada kegiatan SKP.</string>
 
     <string name="qr_perpustakaan">QR Perpus</string>
