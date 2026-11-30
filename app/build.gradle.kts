@@ -72,7 +72,7 @@ configurations.configureEach {
 val ktlint = configurations.create("ktlint")
 
 dependencies {
-    ktlint("com.pinterest.ktlint:ktlint-cli:1.8.0")
+    ktlint(libs.ktlint.cli)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.activity.ktx)
@@ -86,6 +86,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.okhttp)
     implementation(libs.zxing.core)
+    implementation(libs.jsoup)
 
     implementation(libs.androidx.camera.core)
     implementation(libs.androidx.camera.camera2)
@@ -99,13 +100,14 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
 }
 
-val ktlintCheck by tasks.registering(JavaExec::class) {
-    group = "verification"
-    description = "Runs ktlint over app sources using the project's KOTLIN_OFFICIAL style."
-    classpath = ktlint
-    mainClass.set("com.pinterest.ktlint.Main")
-    args("src/**/*.kt", "--relative")
-}
+val ktlintCheck =
+    tasks.register<JavaExec>("ktlintCheck") {
+        group = "verification"
+        description = "Runs ktlint over app sources using the project's KOTLIN_OFFICIAL style."
+        classpath = ktlint
+        mainClass.set("com.pinterest.ktlint.Main")
+        args("src/**/*.kt", "--relative")
+    }
 
 tasks.register("printAppVersion") {
     val versionName = android.defaultConfig.versionName

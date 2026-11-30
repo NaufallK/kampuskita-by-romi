@@ -10,9 +10,11 @@ import dev.ellis.kampuzzz.R
 import dev.ellis.kampuzzz.data.AttendanceMeeting
 import dev.ellis.kampuzzz.data.CourseAttendance
 import dev.ellis.kampuzzz.data.Dates
+import dev.ellis.kampuzzz.data.ExamEntry
 import dev.ellis.kampuzzz.data.KhsRow
 import dev.ellis.kampuzzz.data.ScheduleItem
 import dev.ellis.kampuzzz.data.SkpActivity
+import dev.ellis.kampuzzz.databinding.ItemExamBinding
 import dev.ellis.kampuzzz.databinding.ItemKhsBinding
 import dev.ellis.kampuzzz.databinding.ItemMeetingBinding
 import dev.ellis.kampuzzz.databinding.ItemPresensiBinding
@@ -182,6 +184,57 @@ class SkpAdapter : RecyclerView.Adapter<SkpAdapter.Holder>() {
                     .filter { it.isNotBlank() }
                     .joinToString(" · ")
             binding.tvScore.text = "+${item.score}"
+        }
+    }
+}
+
+class ExamAdapter : RecyclerView.Adapter<ExamAdapter.Holder>() {
+    private val items = ArrayList<ExamEntry>()
+
+    fun submit(data: List<ExamEntry>) {
+        items.clear()
+        items += data
+        notifyDataSetChanged()
+    }
+
+    override fun getItemCount(): Int = items.size
+
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int,
+    ) = Holder(
+        ItemExamBinding.inflate(LayoutInflater.from(parent.context), parent, false),
+    )
+
+    override fun onBindViewHolder(
+        holder: Holder,
+        position: Int,
+    ) = holder.bind(items[position])
+
+    class Holder(
+        private val binding: ItemExamBinding,
+    ) : RecyclerView.ViewHolder(binding.root) {
+        fun bind(item: ExamEntry) {
+            binding.tvName.text = item.name
+            binding.tvTime.text = item.time
+            binding.tvTime.visibility = if (item.time.isBlank()) View.GONE else View.VISIBLE
+            binding.tvKind.text = item.kind
+            binding.rowKind.visibility = if (item.kind.isBlank()) View.GONE else View.VISIBLE
+            val dateText =
+                listOf(Dates.weekdayFullOf(item.rawDate), item.date)
+                    .filter { it.isNotBlank() }
+                    .joinToString(", ")
+            binding.tvDate.text = dateText
+            binding.rowDate.visibility = if (dateText.isBlank()) View.GONE else View.VISIBLE
+            binding.tvRoom.text = item.room
+            binding.rowRoom.visibility = if (item.room.isBlank()) View.GONE else View.VISIBLE
+            binding.tvExaminer.text =
+                if (item.examiner.isBlank()) {
+                    ""
+                } else {
+                    binding.root.context.getString(R.string.exam_examiner, item.examiner)
+                }
+            binding.rowExaminer.visibility = if (item.examiner.isBlank()) View.GONE else View.VISIBLE
         }
     }
 }

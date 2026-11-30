@@ -58,6 +58,7 @@ object Dates {
 
     private val iso = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US)
     private val weekdays = listOf("Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab")
+    private val fullWeekdays = listOf("Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu")
 
     private fun calendar(isoDate: String): java.util.Calendar? =
         runCatching {
@@ -72,6 +73,17 @@ object Dates {
     fun weekday(isoDate: String): String {
         val index = calendar(isoDate)?.get(java.util.Calendar.DAY_OF_WEEK)?.minus(1) ?: return ""
         return weekdays.getOrElse(index) { "" }
+    }
+
+    /** Returns the full weekday name for a date that [display] accepts. */
+    fun weekdayFullOf(raw: String): String {
+        val (year, month, day) = parse(raw.trim()) ?: return ""
+        val calendar =
+            java.util.Calendar.getInstance().apply {
+                set(year, month - 1, day)
+            }
+        val index = calendar.get(java.util.Calendar.DAY_OF_WEEK) - 1
+        return fullWeekdays.getOrElse(index) { "" }
     }
 
     private fun fullYear(raw: String): Int {

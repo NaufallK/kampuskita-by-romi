@@ -4,6 +4,7 @@ import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
+import androidx.core.content.edit
 import java.security.KeyStore
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
@@ -35,6 +36,10 @@ object Session {
     @Volatile
     private var memoryToken: String? = null
 
+    /** The app keeps this password in memory for the UNAIR web login. It never writes the password to disk. */
+    @Volatile
+    var password: String? = null
+
     /** The presence call also needs this value. The object keeps it in memory, so it is available when "Remember me" is off. */
     @Volatile
     private var memoryIdMhs: String? = null
@@ -49,24 +54,25 @@ object Session {
     ) {
         memoryToken = data.token
         memoryIdMhs = data.idMhs
-        val editor = prefs(context).edit().putString(K_EMAIL, email)
         if (!remember) {
-            editor
-                .remove(K_TOKEN)
-                .remove(K_ID)
-                .remove(K_NAME)
-                .remove(K_NIM)
-                .remove(K_PRODI)
-            editor.apply()
+            prefs(context).edit {
+                putString(K_EMAIL, email)
+                remove(K_TOKEN)
+                remove(K_ID)
+                remove(K_NAME)
+                remove(K_NIM)
+                remove(K_PRODI)
+            }
             return
         }
-        editor
-            .putString(K_TOKEN, Crypto.encrypt(data.token))
-            .putString(K_ID, data.idMhs)
-            .putString(K_NAME, data.name)
-            .putString(K_NIM, data.nim)
-            .putString(K_PRODI, data.prodi)
-            .apply()
+        prefs(context).edit {
+            putString(K_EMAIL, email)
+            putString(K_TOKEN, Crypto.encrypt(data.token))
+            putString(K_ID, data.idMhs)
+            putString(K_NAME, data.name)
+            putString(K_NIM, data.nim)
+            putString(K_PRODI, data.prodi)
+        }
     }
 
     fun token(context: Context): String? =
@@ -95,15 +101,14 @@ object Session {
     fun clear(context: Context) {
         memoryToken = null
         memoryIdMhs = null
-        val p = prefs(context)
-        p
-            .edit()
-            .remove(K_TOKEN)
-            .remove(K_ID)
-            .remove(K_NAME)
-            .remove(K_NIM)
-            .remove(K_PRODI)
-            .apply()
+        password = null
+        prefs(context).edit {
+            remove(K_TOKEN)
+            remove(K_ID)
+            remove(K_NAME)
+            remove(K_NIM)
+            remove(K_PRODI)
+        }
     }
 
     private object Crypto {

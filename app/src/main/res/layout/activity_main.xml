@@ -12,6 +12,7 @@
         android:layout_height="?attr/actionBarSize"
         android:background="@color/surface_variant"
         android:elevation="0dp"
+        android:paddingStart="0dp"
         android:paddingEnd="4dp"
         app:title="@string/app_name"
         app:titleTextColor="@color/on_surface" />
@@ -28,6 +29,7 @@
         android:layout_width="match_parent"
         android:layout_height="64dp"
         android:background="@color/surface_variant"
+        android:baselineAligned="false"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 

@@ -35,6 +35,15 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         binding.btnQr.setOnClickListener {
             startActivity(Intent(requireContext(), QrActivity::class.java))
         }
+        binding.btnUts.setOnClickListener {
+            startActivity(UjianActivity.intent(requireContext(), 0))
+        }
+        binding.btnUas.setOnClickListener {
+            startActivity(UjianActivity.intent(requireContext(), 1))
+        }
+        binding.btnTa.setOnClickListener {
+            startActivity(UjianActivity.intent(requireContext(), 2))
+        }
 
         load { refresh(token) }
     }

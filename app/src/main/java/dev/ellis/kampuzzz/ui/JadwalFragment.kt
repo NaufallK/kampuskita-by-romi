@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -23,10 +24,9 @@ import kotlinx.coroutines.launch
 import java.util.Calendar
 
 /**
- * The pager shows one teaching day on each page. After the last day, it starts again at the
- * first day. The code gives the illusion of a loop. It maps an unlimited page index to the day
- * list with a modulo. As a result, the pager can scroll in both directions without duplicate
- * pages.
+ * The pager shows one day of the week on each page. After Minggu, it starts again at Senin.
+ * A modulo maps each page to one of the seven days. As a result, the pager can scroll in both
+ * directions without duplicate pages.
  */
 class JadwalFragment : Fragment(R.layout.fragment_jadwal) {
     private var bindingRef: FragmentJadwalBinding? = null
@@ -35,6 +35,7 @@ class JadwalFragment : Fragment(R.layout.fragment_jadwal) {
     private val chips = ArrayList<TextView>()
     private var dayCount = 0
     private var dayNames: List<String> = emptyList()
+    private var selectedDay = -1
 
     override fun onViewCreated(
         view: View,
@@ -46,7 +47,10 @@ class JadwalFragment : Fragment(R.layout.fragment_jadwal) {
         binding.pagerDays.registerOnPageChangeCallback(
             object : ViewPager2.OnPageChangeCallback() {
                 override fun onPageSelected(position: Int) {
-                    if (dayCount > 0) updateWindow(position % dayCount)
+                    if (dayCount > 0) {
+                        selectedDay = position % dayCount
+                        updateChips(selectedDay)
+                    }
                 }
             },
         )
@@ -61,20 +65,21 @@ class JadwalFragment : Fragment(R.layout.fragment_jadwal) {
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val items = io { Api.jadwal(token) }
-                val days = items.groupBy { it.day }.toList()
-                pagerAdapter.submit(days)
-                renderStrip(days.map { it.first })
-                binding.tvEmpty.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
-
-                val start =
-                    if (days.isEmpty()) {
-                        0
+                val grouped = items.groupBy { it.day }
+                val days = Api.DAYS.map { day -> day to grouped[day].orEmpty() }
+                val index =
+                    if (selectedDay in days.indices) {
+                        selectedDay
                     } else {
-                        val index = days.indexOfFirst { it.first == todayName() }.coerceAtLeast(0)
-                        // Any exact multiple of the day count maps to index 0. As a result, the
-                        // pager opens on index, whatever the first day in the list is.
-                        (LOOP_MIDDLE / days.size) * days.size + index
+                        Api.DAYS.indexOf(todayName()).coerceAtLeast(0)
                     }
+                selectedDay = index
+                pagerAdapter.submit(days)
+                renderStrip(Api.DAYS)
+
+                // Any exact multiple of the day count maps to index 0. As a result, the pager
+                // opens on the selected index for any first day in the list.
+                val start = (LOOP_MIDDLE / days.size) * days.size + index
                 binding.pagerDays.setCurrentItem(start, false)
             } catch (_: AuthExpired) {
             } catch (e: ApiException) {
@@ -85,19 +90,16 @@ class JadwalFragment : Fragment(R.layout.fragment_jadwal) {
         }
     }
 
-    /**
-     * The bar shows only five day chips. If the week has more teaching days, the window moves and
-     * does not shrink. The window ends on the selected day. As a result, a Saturday selection
-     * removes Senin and starts at Selasa. A Sunday selection starts at Rabu.
-     */
+    /** The strip shows all seven days, including days without classes. */
     private fun renderStrip(days: List<String>) {
         dayNames = days
         dayCount = days.size
         chips.clear()
         binding.dayStrip.removeAllViews()
-        repeat(minOf(WINDOW, days.size)) {
+        days.forEach { day ->
             val chip =
                 TextView(requireContext()).apply {
+                    text = day
                     textSize = 12f
                     gravity = Gravity.CENTER
                     setPadding(dp(4), dp(6), dp(4), dp(6))
@@ -107,17 +109,14 @@ class JadwalFragment : Fragment(R.layout.fragment_jadwal) {
             binding.dayStrip.addView(chip, params)
             chips += chip
         }
-        updateWindow(0)
+        updateChips(selectedDay.coerceAtLeast(0))
     }
 
-    private fun updateWindow(selected: Int) {
+    private fun updateChips(selected: Int) {
         if (dayNames.isEmpty() || chips.isEmpty()) return
-        val maxStart = (dayNames.size - chips.size).coerceAtLeast(0)
-        val start = (selected - (chips.size - 1)).coerceIn(0, maxStart)
         val base = (LOOP_MIDDLE / dayNames.size) * dayNames.size
 
-        chips.forEachIndexed { slot, chip ->
-            val dayIndex = start + slot
+        chips.forEachIndexed { dayIndex, chip ->
             val active = dayIndex == selected
             chip.text = dayNames.getOrNull(dayIndex).orEmpty()
             chip.setOnClickListener {
@@ -177,6 +176,14 @@ class JadwalFragment : Fragment(R.layout.fragment_jadwal) {
         ): Holder {
             val density = parent.resources.displayMetrics.density
             val padding = (16 * density).toInt()
+            val frame =
+                FrameLayout(parent.context).apply {
+                    layoutParams =
+                        ViewGroup.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT,
+                            ViewGroup.LayoutParams.MATCH_PARENT,
+                        )
+                }
             val list =
                 RecyclerView(parent.context).apply {
                     layoutParams =
@@ -189,7 +196,25 @@ class JadwalFragment : Fragment(R.layout.fragment_jadwal) {
                     setPadding(padding, padding, padding, padding)
                     adapter = ScheduleAdapter()
                 }
-            return Holder(list)
+            val emptyParams =
+                FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                )
+            emptyParams.gravity = Gravity.CENTER
+            val empty =
+                TextView(parent.context).apply {
+                    layoutParams = emptyParams
+                    text = context.getString(R.string.empty_kelas_day)
+                    setTextColor(ContextCompat.getColor(context, R.color.on_surface_variant))
+                    textSize = 13f
+                    gravity = Gravity.CENTER
+                    setPadding(padding, padding, padding, padding)
+                    visibility = View.GONE
+                }
+            frame.addView(list)
+            frame.addView(empty)
+            return Holder(frame, list, empty)
         }
 
         override fun onBindViewHolder(
@@ -201,22 +226,24 @@ class JadwalFragment : Fragment(R.layout.fragment_jadwal) {
         }
 
         class Holder(
+            root: FrameLayout,
             private val list: RecyclerView,
-        ) : RecyclerView.ViewHolder(list) {
+            private val empty: TextView,
+        ) : RecyclerView.ViewHolder(root) {
             fun bind(
                 day: String,
                 items: List<ScheduleItem>,
             ) {
                 (list.adapter as ScheduleAdapter).submit(items)
+                empty.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
                 list.contentDescription = day
             }
         }
     }
 
     private companion object {
-        /** This value is a multiple of each day count from 1 to 7. As a result, LOOP_MIDDLE + index stays on the same day. */
+        /** This value is a multiple of seven. As a result, LOOP_MIDDLE + index stays on the same day. */
         const val LOOP_MIDDLE = 7000
         const val LOOP_SPAN = 2000
-        const val WINDOW = 5
     }
 }

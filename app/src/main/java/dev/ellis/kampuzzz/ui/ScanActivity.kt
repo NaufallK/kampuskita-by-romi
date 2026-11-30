@@ -8,8 +8,7 @@ import android.view.ScaleGestureDetector
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.camera.camera2.interop.Camera2CameraInfo
-import androidx.camera.camera2.interop.ExperimentalCamera2Interop
+import androidx.camera.camera2.interop.cameraId
 import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ExperimentalGetImage
@@ -39,7 +38,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
 @androidx.annotation.OptIn(
-    markerClass = [ExperimentalGetImage::class, ExperimentalCamera2Interop::class],
+    markerClass = [ExperimentalGetImage::class],
 )
 class ScanActivity : AppCompatActivity() {
     private data class Cam(
@@ -107,7 +106,7 @@ class ScanActivity : AppCompatActivity() {
             cameras =
                 cameraProvider.availableCameraInfos.mapNotNull { info ->
                     val id =
-                        runCatching { Camera2CameraInfo.from(info).cameraId }.getOrNull()
+                        runCatching { info.cameraId }.getOrNull()
                             ?: return@mapNotNull null
                     val facing =
                         when (info.lensFacing) {
@@ -144,7 +143,7 @@ class ScanActivity : AppCompatActivity() {
             .Builder()
             .addCameraFilter { infos ->
                 infos.filter { info ->
-                    runCatching { Camera2CameraInfo.from(info).cameraId == id }.getOrDefault(false)
+                    runCatching { info.cameraId == id }.getOrDefault(false)
                 }
             }.build()
     }
