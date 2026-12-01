@@ -22,8 +22,8 @@ android {
         applicationId = "dev.ellis.kampuzzz"
         minSdk = 24
         targetSdk = 37
-        versionCode = 27
-        versionName = "3.5.1"
+        versionCode = 28
+        versionName = "3.5.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

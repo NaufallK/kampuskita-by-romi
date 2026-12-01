@@ -313,7 +313,7 @@ object Api {
      */
     suspend fun presensiSummary(token: String): List<CourseAttendance> =
         coroutineScope {
-            val base = presensiKuliah(token)
+            val base = presensiKuliah(token).sortedBy { it.name.lowercase() }
             val details =
                 base
                     .map { course ->
