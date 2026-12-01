@@ -20,6 +20,7 @@ import dev.ellis.kampuzzz.databinding.ItemMeetingBinding
 import dev.ellis.kampuzzz.databinding.ItemPresensiBinding
 import dev.ellis.kampuzzz.databinding.ItemScheduleBinding
 import dev.ellis.kampuzzz.databinding.ItemSkpBinding
+import kotlin.math.roundToInt
 
 /**
  * The pager shows one day on each page. The day strip above the pager gives the day name. As a
@@ -108,7 +109,7 @@ class PresensiAdapter : RecyclerView.Adapter<PresensiAdapter.Holder>() {
             binding.tvCode.text = item.code
             binding.tvHadir.text =
                 binding.root.context.getString(R.string.presensi_pertemuan, item.present, item.total)
-            binding.tvPercent.text = "${Math.round(item.ratio * 100)}%"
+            binding.tvPercent.text = "${(item.ratio * 100).roundToInt()}%"
             binding.progress.setProgressCompat((item.ratio * 100).toInt(), true)
         }
     }

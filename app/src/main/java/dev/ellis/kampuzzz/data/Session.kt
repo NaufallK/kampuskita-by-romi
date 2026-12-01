@@ -36,10 +36,6 @@ object Session {
     @Volatile
     private var memoryToken: String? = null
 
-    /** The app keeps this password in memory for the UNAIR web login. It never writes the password to disk. */
-    @Volatile
-    var password: String? = null
-
     /** The presence call also needs this value. The object keeps it in memory, so it is available when "Remember me" is off. */
     @Volatile
     private var memoryIdMhs: String? = null
@@ -101,7 +97,6 @@ object Session {
     fun clear(context: Context) {
         memoryToken = null
         memoryIdMhs = null
-        password = null
         prefs(context).edit {
             remove(K_TOKEN)
             remove(K_ID)

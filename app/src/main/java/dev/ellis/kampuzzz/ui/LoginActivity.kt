@@ -80,7 +80,6 @@ class LoginActivity : AppCompatActivity() {
             try {
                 val data = withContext(Dispatchers.IO) { Api.login(email, password) }
                 Session.save(this@LoginActivity, data, email, binding.cbRemember.isChecked)
-                Session.password = password
                 startMain()
             } catch (e: ApiException) {
                 showError(e.message.orEmpty())

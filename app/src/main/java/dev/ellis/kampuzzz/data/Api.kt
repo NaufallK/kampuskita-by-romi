@@ -11,6 +11,7 @@ import org.json.JSONException
 import org.json.JSONObject
 import java.io.IOException
 import java.util.concurrent.TimeUnit
+import kotlin.math.roundToInt
 
 /** An error response from the Kampus Kita API. The message is ready to show to the user. */
 class ApiException(
@@ -55,7 +56,7 @@ object Api {
                 throw ApiException("Tidak bisa terhubung ke server. Periksa koneksi.")
             }
         response.use { r ->
-            val body = r.body?.string().orEmpty()
+            val body = r.body.string()
             if (r.code == 401 && authSensitive) {
                 onAuthFailure?.invoke()
                 throw AuthExpired()
@@ -301,7 +302,7 @@ object Api {
                 // PROSEN uses all scheduled meetings, including meetings that did not occur.
                 // As a result, the value is too high. For example, it shows 12/15 for a
                 // course that has met 12 times.
-                total = if (percent > 0f) Math.round(present * 100f / percent) else present,
+                total = if (percent > 0f) (present * 100f / percent).roundToInt() else present,
             )
         }
     }

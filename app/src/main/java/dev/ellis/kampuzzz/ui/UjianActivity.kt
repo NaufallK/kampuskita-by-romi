@@ -18,6 +18,7 @@ import dev.ellis.kampuzzz.data.Session
 import dev.ellis.kampuzzz.data.UjianApi
 import dev.ellis.kampuzzz.databinding.ActivityUjianBinding
 import dev.ellis.kampuzzz.databinding.DialogUjianLoginBinding
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 class UjianActivity : AppCompatActivity() {
@@ -61,6 +62,8 @@ class UjianActivity : AppCompatActivity() {
             val existing =
                 try {
                     UjianApi.exams()
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (_: Exception) {
                     null
                 }
@@ -82,6 +85,8 @@ class UjianActivity : AppCompatActivity() {
                 val next = UjianApi.challenge()
                 challenge = next
                 showLoginDialog(next.captcha)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 showError(e.message ?: getString(R.string.ujian_load_failed))
             } finally {
@@ -98,8 +103,6 @@ class UjianActivity : AppCompatActivity() {
         }
         val form = DialogUjianLoginBinding.inflate(layoutInflater)
         form.ivCaptcha.setImageBitmap(bitmap)
-        form.etPassword.setText(Session.password.orEmpty())
-        form.etPassword.setSelection(form.etPassword.text?.length ?: 0)
         val dialog =
             MaterialAlertDialogBuilder(this)
                 .setView(form.root)
@@ -149,7 +152,6 @@ class UjianActivity : AppCompatActivity() {
         lifecycleScope.launch {
             try {
                 if (UjianApi.login(current, nim, password, captcha)) {
-                    Session.password = password
                     schedule = UjianApi.exams()
                     dialog.dismiss()
                     showTab()
@@ -157,6 +159,8 @@ class UjianActivity : AppCompatActivity() {
                     showLoginError(form, getString(R.string.ujian_login_failed))
                     refreshChallenge(form)
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 showLoginError(form, e.message ?: getString(R.string.ujian_load_failed))
             } finally {
@@ -172,6 +176,8 @@ class UjianActivity : AppCompatActivity() {
             challenge = next
             decodeCaptcha(next.captcha)?.let { form.ivCaptcha.setImageBitmap(it) }
             form.etCaptcha.setText("")
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             showLoginError(form, e.message ?: getString(R.string.ujian_login_failed))
         }

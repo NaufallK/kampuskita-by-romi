@@ -37,7 +37,7 @@ object UjianApi {
     private const val USER_AGENT =
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:160.0) Gecko/20100101 Firefox/160.0"
 
-    data class LoginChallenge(
+    class LoginChallenge(
         val csrf: String,
         val captcha: ByteArray,
     )
@@ -140,7 +140,7 @@ object UjianApi {
             client.newCall(request).execute().use { response ->
                 if (response.code == 302 || response.code == 303) throw UjianException("Sesi login berakhir")
                 if (!response.isSuccessful) throw UjianException("Tidak bisa memuat jadwal ujian")
-                val body = response.body?.string().orEmpty()
+                val body = response.body.string()
                 if (body.isBlank() || body.contains("id=\"formLogin\"")) throw UjianException("Sesi login berakhir")
                 val doc = Jsoup.parse(body)
                 val ta = parseTaTable(doc.selectFirst("table#ta"))
@@ -164,7 +164,7 @@ object UjianApi {
                 .build()
         client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) throw UjianException("Tidak bisa terhubung ke server")
-            return response.body?.string().orEmpty()
+            return response.body.string()
         }
     }
 
@@ -181,7 +181,9 @@ object UjianApi {
                 .build()
         client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) throw UjianException("Tidak bisa memuat captcha")
-            return response.body?.bytes() ?: throw UjianException("Captcha kosong")
+            val bytes = response.body.bytes()
+            if (bytes.isEmpty()) throw UjianException("Captcha kosong")
+            return bytes
         }
     }
 
