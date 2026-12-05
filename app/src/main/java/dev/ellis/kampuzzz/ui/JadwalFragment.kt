@@ -1,5 +1,5 @@
 package dev.ellis.kampuzzz.ui
-
+import android.graphics.Typeface
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
@@ -102,10 +102,11 @@ class JadwalFragment : Fragment(R.layout.fragment_jadwal) {
                     text = day
                     textSize = 12f
                     gravity = Gravity.CENTER
-                    setPadding(dp(4), dp(6), dp(4), dp(6))
+                    letterSpacing = 0.02f
+                    setBackgroundResource(R.drawable.bg_day_chip)
                 }
-            val params = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-            params.marginEnd = dp(4)
+            val params = LinearLayout.LayoutParams(0, dp(36), 1f)
+            params.marginEnd = dp(6)
             binding.dayStrip.addView(chip, params)
             chips += chip
         }
@@ -115,24 +116,26 @@ class JadwalFragment : Fragment(R.layout.fragment_jadwal) {
     private fun updateChips(selected: Int) {
         if (dayNames.isEmpty() || chips.isEmpty()) return
         val base = (LOOP_MIDDLE / dayNames.size) * dayNames.size
-
         chips.forEachIndexed { dayIndex, chip ->
             val active = dayIndex == selected
             chip.text = dayNames.getOrNull(dayIndex).orEmpty()
+            chip.isSelected = active
             chip.setOnClickListener {
-                if (dayIndex < dayNames.size) binding.pagerDays.setCurrentItem(base + dayIndex, false)
+                if (dayIndex < dayNames.size) {
+                    binding.pagerDays.setCurrentItem(base + dayIndex, false)
+                }
             }
             chip.setTextColor(
                 ContextCompat.getColor(
                     requireContext(),
-                    if (active) R.color.brand else R.color.on_surface_variant,
+                    if (active) R.color.chip_text else R.color.on_surface_variant,
                 ),
             )
-            chip.setTypeface(
-                null,
-                if (active) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL,
-            )
-            chip.setBackgroundResource(if (active) R.drawable.bg_chip else 0)
+            chip.typeface =
+                Typeface.create(
+                    "sans-serif-medium",
+                    if (active) Typeface.BOLD else Typeface.NORMAL,
+                )
         }
     }
 

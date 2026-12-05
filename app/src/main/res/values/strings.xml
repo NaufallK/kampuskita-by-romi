@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">KampuZzz</string>
+    <string name="app_name">kampusGUA</string>
     <string name="dash">—</string>
     <string name="label_semester">Semester</string>
 
@@ -9,7 +9,7 @@
     <string name="logout">Keluar</string>
     <string name="credits">info super keren ygy</string>
     <string name="logout_confirm_title">Keluar dari akun?</string>
-    <string name="credits_body">- kamu bisa double tap tombol presensi buat buka menu scan btw.\n- presensi kelas bisa di tap buat detailnya.\n- page jadwal bisa di swipe.\n\nMain developer: ellis\nMy cute and beloved girlfriend: jane\nMy awesome chinese millionaire friend: wind\nCool tool used: jadx by skylot</string>
+    <string name="credits_body">- kamu bisa double tap tombol presensi buat buka menu scan btw.\n- presensi kelas bisa di tap buat detailnya.\n- page jadwal bisa di swipe.\n\nMain developer: ellis\nFork By : Gandul\nVersion 2 Fork by gandul\nCool tool used: jadx by skylot</string>
     <string name="login_email">Email Cybercampus</string>
     <string name="login_password">Password</string>
     <string name="login_remember">Ingat saya</string>
@@ -27,6 +27,8 @@
     <string name="home_jadwal_ta">Jadwal TA</string>
     <string name="home_angkatan">Angkatan %1$s</string>
     <string name="home_mk_count">%1$d mata kuliah</string>
+    <string name="home_academic_services">Layanan akademik</string>
+    <string name="home_exam_schedule">Jadwal ujian</string>
 
     <string name="title_jadwal_uts">Jadwal UTS</string>
     <string name="title_jadwal_uas">Jadwal UAS</string>
@@ -40,6 +42,7 @@
     <string name="ujian_login_failed">Login ke mahasiswa.unair.ac.id gagal.</string>
     <string name="ujian_load_failed">Tidak bisa memuat jadwal ujian.</string>
     <string name="ujian_nim_missing">NIM tidak ditemukan. Login ulang.</string>
+    <string name="ujian_remember_password">Simpan password</string>
 
     <string name="title_khs">Kartu Hasil Studi</string>
     <string name="title_skp">Riwayat SKP</string>

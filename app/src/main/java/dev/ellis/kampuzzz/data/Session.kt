@@ -32,6 +32,7 @@ object Session {
     private const val K_NIM = "nim"
     private const val K_PRODI = "prodi"
     private const val K_EMAIL = "email"
+    private const val K_UJIAN_PW = "ujian_pw"
 
     @Volatile
     private var memoryToken: String? = null
@@ -93,6 +94,23 @@ object Session {
 
     fun lastEmail(context: Context): String = prefs(context).getString(K_EMAIL, "").orEmpty()
 
+    /** Password Cybercampus for the exam-schedule login. Encrypted with the same Keystore key as the token. */
+    fun ujianPassword(context: Context): String? =
+        prefs(context)
+            .getString(K_UJIAN_PW, null)
+            ?.let { runCatching { Crypto.decrypt(it) }.getOrNull() }
+
+    fun saveUjianPassword(
+        context: Context,
+        password: String,
+    ) {
+        prefs(context).edit { putString(K_UJIAN_PW, Crypto.encrypt(password)) }
+    }
+
+    fun clearUjianPassword(context: Context) {
+        prefs(context).edit { remove(K_UJIAN_PW) }
+    }
+
     /** This function removes the credential but keeps the email. The login screen can then prefill the email field. */
     fun clear(context: Context) {
         memoryToken = null
@@ -103,6 +121,7 @@ object Session {
             remove(K_NAME)
             remove(K_NIM)
             remove(K_PRODI)
+            remove(K_UJIAN_PW)
         }
     }
 

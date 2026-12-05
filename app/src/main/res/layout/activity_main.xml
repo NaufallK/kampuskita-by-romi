@@ -3,14 +3,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_variant"
+    android:background="@color/surface"
     android:orientation="vertical">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/surface_variant"
+        android:background="@color/surface"
         android:elevation="0dp"
         android:paddingStart="0dp"
         android:paddingEnd="4dp"
@@ -27,7 +27,7 @@
     <LinearLayout
         android:id="@+id/bottomNav"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="68dp"
         android:background="@color/surface_variant"
         android:baselineAligned="false"
         android:gravity="center_vertical"
@@ -36,9 +36,12 @@
         <LinearLayout
             android:id="@+id/tabHome"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
             android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
+            android:background="@drawable/bg_bottom_nav_item"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
@@ -46,8 +49,8 @@
 
             <ImageView
                 android:id="@+id/iconHome"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_home" />
 
@@ -58,15 +61,17 @@
                 android:layout_marginTop="2dp"
                 android:includeFontPadding="false"
                 android:text="@string/tab_home"
-                android:textSize="11sp" />
+                android:textSize="12sp" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/tabPresensi"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
             android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
+            android:background="@drawable/bg_bottom_nav_item"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
@@ -74,8 +79,8 @@
 
             <ImageView
                 android:id="@+id/iconPresensi"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_presensi" />
 
@@ -86,14 +91,17 @@
                 android:layout_marginTop="2dp"
                 android:includeFontPadding="false"
                 android:text="@string/tab_presensi"
-                android:textSize="11sp" />
+                android:textSize="12sp" />
         </LinearLayout>
         <LinearLayout
             android:id="@+id/tabJadwal"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="6dp"
+            android:layout_marginBottom="8dp"
             android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
+            android:background="@drawable/bg_bottom_nav_item"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
@@ -101,8 +109,8 @@
 
             <ImageView
                 android:id="@+id/iconJadwal"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_jadwal" />
 
@@ -113,7 +121,7 @@
                 android:layout_marginTop="2dp"
                 android:includeFontPadding="false"
                 android:text="@string/tab_jadwal"
-                android:textSize="11sp" />
+                android:textSize="12sp" />
         </LinearLayout>
 
     </LinearLayout>

@@ -105,7 +105,9 @@ class MainActivity : AppCompatActivity() {
         val active = ContextCompat.getColor(this, R.color.brand)
         val idle = ContextCompat.getColor(this, R.color.on_surface_variant)
         tabs.forEach {
-            val color = if (it === tab) active else idle
+            val selected = it === tab
+            val color = if (selected) active else idle
+            it.container.isSelected = selected
             it.icon.imageTintList = ColorStateList.valueOf(color)
             it.label.setTextColor(color)
         }

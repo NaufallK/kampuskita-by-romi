@@ -5,10 +5,8 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="8dp"
     app:cardBackgroundColor="@color/surface_variant"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="0dp"
-    app:strokeColor="@color/outline"
-    app:strokeWidth="1dp">
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -44,6 +42,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
+            android:fontFeatureSettings="tnum"
             android:textColor="@color/on_surface_variant"
             android:textSize="12sp" />
 
@@ -54,6 +53,7 @@
             android:layout_marginStart="10dp"
             android:background="@drawable/bg_letter"
             android:gravity="center"
+            android:fontFeatureSettings="tnum"
             android:textColor="@color/chip_text"
             android:textSize="14sp"
             android:textStyle="bold" />

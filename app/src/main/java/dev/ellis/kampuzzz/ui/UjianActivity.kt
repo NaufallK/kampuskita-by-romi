@@ -102,6 +102,13 @@ class UjianActivity : AppCompatActivity() {
             return
         }
         val form = DialogUjianLoginBinding.inflate(layoutInflater)
+        val saved = Session.ujianPassword(this)
+        if (saved != null) {
+            form.etPassword.setText(saved)
+            form.cbRemember.isChecked = true
+        } else {
+            form.cbRemember.isChecked = false
+        }
         form.ivCaptcha.setImageBitmap(bitmap)
         val dialog =
             MaterialAlertDialogBuilder(this)
@@ -114,6 +121,7 @@ class UjianActivity : AppCompatActivity() {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 submitLogin(dialog, form)
             }
+            if (form.etPassword.text?.isNotBlank() == true) form.etCaptcha.requestFocus()
         }
         dialog.setOnDismissListener {
             if (loginDialog === dialog) loginDialog = null
@@ -152,6 +160,11 @@ class UjianActivity : AppCompatActivity() {
         lifecycleScope.launch {
             try {
                 if (UjianApi.login(current, nim, password, captcha)) {
+                    if (form.cbRemember.isChecked) {
+                        Session.saveUjianPassword(this@UjianActivity, password)
+                    } else {
+                        Session.clearUjianPassword(this@UjianActivity)
+                    }
                     schedule = UjianApi.exams()
                     dialog.dismiss()
                     showTab()

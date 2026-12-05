@@ -33,7 +33,7 @@
             android:padding="24dp"
             android:text="@string/empty_presensi"
             android:textColor="@color/on_surface_variant"
-            android:textSize="13sp"
+            android:textSize="14sp"
             android:visibility="gone" />
     </FrameLayout>
 

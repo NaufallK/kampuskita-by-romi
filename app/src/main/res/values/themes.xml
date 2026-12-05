@@ -27,6 +27,11 @@
 
     <style name="Theme.KampuZzz" parent="Base.Theme.KampuZzz" />
 
+    <style name="ShapeAppearanceOverlay.LoginPhoto" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
     <style name="ThemeOverlay.KampuZzz.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="colorSurface">@color/surface_variant</item>
     </style>
