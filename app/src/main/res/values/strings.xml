@@ -14,6 +14,7 @@
     <string name="login_password">Password</string>
     <string name="login_remember">Ingat saya</string>
     <string name="login_button">Masuk</string>
+    <string name="login_sub">Akses akun mahasiswa UNAIR</string>
 
     <string name="label_ipk">IPK</string>
     <string name="label_skp">SKP</string>

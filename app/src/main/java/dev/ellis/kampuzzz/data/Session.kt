@@ -62,9 +62,10 @@ object Session {
             }
             return
         }
+        val encrypted = runCatching { Crypto.encrypt(data.token) }.getOrNull()
         prefs(context).edit {
             putString(K_EMAIL, email)
-            putString(K_TOKEN, Crypto.encrypt(data.token))
+            if (encrypted != null) putString(K_TOKEN, encrypted) else remove(K_TOKEN)
             putString(K_ID, data.idMhs)
             putString(K_NAME, data.name)
             putString(K_NIM, data.nim)
@@ -104,7 +105,8 @@ object Session {
         context: Context,
         password: String,
     ) {
-        prefs(context).edit { putString(K_UJIAN_PW, Crypto.encrypt(password)) }
+        val encrypted = runCatching { Crypto.encrypt(password) }.getOrNull() ?: return
+        prefs(context).edit { putString(K_UJIAN_PW, encrypted) }
     }
 
     fun clearUjianPassword(context: Context) {

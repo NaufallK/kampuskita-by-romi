@@ -6,7 +6,9 @@
     android:layout_marginBottom="8dp"
     app:cardBackgroundColor="@color/surface_variant"
     app:cardCornerRadius="16dp"
-    app:cardElevation="0dp">
+    app:cardElevation="0dp"
+    app:strokeColor="@color/outline"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"

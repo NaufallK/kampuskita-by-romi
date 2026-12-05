@@ -33,10 +33,10 @@ class MainActivity : AppCompatActivity() {
         }
 
     /**
-     * The app uses three custom tabs and not BottomNavigationView. The Material bar has an 80dp
-     * minimum container height. If the app sets a smaller height, the bar clips its items.
-     * Therefore, the tab geometry is in this class: 4 pad + 20 icon + 2 gap + 13 label + 4 pad =
-     * 43dp.
+     * The app uses three custom tabs and not BottomNavigationView. A Material bar has an 80dp
+     * minimum container height, so the bar is a BottomAppBar and each tab is a horizontal row of
+     * icon plus label. The tab geometry is in activity_main.xml: 4dp inset + 22dp icon + 8dp gap +
+     * label + 4dp inset.
      */
     private class Tab(
         val tag: String,
