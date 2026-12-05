@@ -1,6 +1,7 @@
 package dev.ellis.kampuzzz.ui
 import android.graphics.Typeface
 import android.os.Bundle
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -8,6 +9,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.widget.TextViewCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -100,10 +102,16 @@ class JadwalFragment : Fragment(R.layout.fragment_jadwal) {
             val chip =
                 TextView(requireContext()).apply {
                     text = day
-                    textSize = 12f
                     gravity = Gravity.CENTER
-                    letterSpacing = 0.02f
+                    setPadding(dp(2), 0, dp(2), 0)
                     setBackgroundResource(R.drawable.bg_day_chip)
+                    TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
+                        this,
+                        9,
+                        12,
+                        1,
+                        TypedValue.COMPLEX_UNIT_SP,
+                    )
                 }
             val params = LinearLayout.LayoutParams(0, dp(36), 1f)
             params.marginEnd = dp(6)
